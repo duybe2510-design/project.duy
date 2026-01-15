@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seismic Card</title>
+
+<style>
+:root{
+  --neon: #22d3ee;
+  --pink: #ec4899;
+  --green: #10b981;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at top,#7c3aed,#312e81),
+    linear-gradient(135deg,#8B5CF6,#553C9A);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-family: "Segoe UI", Arial, sans-serif;
+}
+
+/* CARD */
+.card {
+  width: 320px;
+  background: linear-gradient(180deg,#111,#000);
+  border-radius: 22px;
+  padding: 15px;
+  color: white;
+  box-shadow:
+    0 0 30px rgba(34,211,238,.25),
+    inset 0 0 20px rgba(255,255,255,.05);
+  animation: glow 3s infinite alternate;
+}
+
+@keyframes glow {
+  from { box-shadow: 0 0 20px rgba(34,211,238,.2); }
+  to   { box-shadow: 0 0 40px rgba(236,72,153,.35); }
+}
+
+/* PREVIEW */
+.preview {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  background:
+    linear-gradient(to bottom,rgba(0,0,0,.4),rgba(0,0,0,.9)),
+    url("https://i.imgur.com/yS8XQKL.jpeg") center/cover;
+  border-radius: 16px;
+  position: relative;
+  overflow: hidden;
+}
+
+/* AVATAR */
+.preview img {
+  position: absolute;
+  top: 8%;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 75%;
+  height: 56%;
+  object-fit: cover;
+  border-radius: 14px;
+  display: none;
+  box-shadow:
+    0 0 20px rgba(34,211,238,.6),
+    0 0 40px rgba(236,72,153,.4);
+}
+
+/* TEXT */
+.text {
+  position: absolute;
+  bottom: 18%;
+  left: 10%;
+  right: 10%;
+  font-weight: 700;
+  text-align: center;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.text div {
+  margin-bottom: 6px;
+  text-shadow: 0 0 10px rgba(34,211,238,.6);
+}
+
+#nameText {
+  font-size: 18px;
+}
+
+#magText {
+  font-size: 14px;
+  color: var(--neon);
+}
+
+/* CONTROLS */
+.controls {
+  margin-top: 15px;
+}
+
+input, button, label {
+  width: 100%;
+  margin-top: 6px;
+  padding: 9px;
+  border-radius: 10px;
+  border: none;
+  font-size: 14px;
+}
+
+input {
+  background: #111;
+  color: white;
+  outline: none;
+  box-shadow: inset 0 0 8px rgba(255,255,255,.05);
+}
+
+label {
+  background: linear-gradient(135deg,var(--pink),#be185d);
+  text-align: center;
+  cursor: pointer;
+  font-weight: bold;
+  transition: .3s;
+}
+
+label:hover {
+  transform: scale(1.03);
+}
+
+button {
+  background: linear-gradient(135deg,var(--green),#059669);
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: .3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(16,185,129,.6);
+}
+
+input[type="file"] {
+  display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+  <div class="preview">
+    <img id="avatar">
+    <div class="text">
+      <div id="nameText">NAME</div>
+      <div id="magText">MAGNITUDE</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <input id="nameInput" placeholder="Nhập tên">
+    <input id="magInput" placeholder="Magnitude">
+    
+    <label for="fileInput">UPLOAD PFP</label>
+    <input type="file" id="fileInput" accept="image/*">
+
+    <button type="button">OK</button>
+  </div>
+</div>
+
+<script>
+const fileInput = document.getElementById("fileInput");
+const avatar = document.getElementById("avatar");
+const nameInput = document.getElementById("nameInput");
+const magInput = document.getElementById("magInput");
+const nameText = document.getElementById("nameText");
+const magText = document.getElementById("magText");
+
+fileInput.onchange = () => {
+  const file = fileInput.files[0];
+  if (!file) return;
+
+  const reader = new FileReader();
+  reader.onload = () => {
+    avatar.src = reader.result;
+    avatar.style.display = "block";
+  };
+  reader.readAsDataURL(file);
+};
+
+nameInput.oninput = () =>
+  nameText.textContent = nameInput.value || "NAME";
+
+magInput.oninput = () =>
+  magText.textContent = magInput.value || "MAGNITUDE";
+</script>
+
+</body>
+</html>
